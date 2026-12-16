@@ -1,9 +1,10 @@
 # Projeto de POO
 ## Sistema de Agendamento de Consultas Médicas
 
-Projeto de Programação Orientada a Objetos | 
-integrantes Lunna Sambugaro; Arthur Jonatan |
-Disciplina: Redes de Computadores |
+Projeto de Programação Orientada a Objetos  
+integrantes Lunna Sambugaro; Arthur Jonatan 
+Disciplina: Programação Orientada a Objetos
+Curso: Rede de Computadores
 Professor: Lucena
 
 ## Descrição
