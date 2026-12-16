@@ -1,0 +1,107 @@
+classDiagram
+    direction TB
+
+    class Pessoa {
+        -String nome
+        -String telefone
+        -String cpf
+        +Pessoa(String nome, String telefone, String cpf)
+        +getNome() String
+        +setNome(String nome) void
+        +getTelefoneelefone() String
+        +setTelefone(String telefone) void
+        +getcpf() String
+        +setcpf(String cpf) void
+        +Dados() String
+    }
+
+    class Paciente {
+        -boolean planoSaude
+        +Paciente(String nome, String telefone, String cpf, boolean planoSaude)
+        +getPlanoSaude() boolean
+        +setPlanoSaude(boolean planoSaude) void
+        +Dados() String
+    }
+
+    class Medico {
+        -String especificacao
+        +Medico(String nome, String telefone, String cpf, String especificacao)
+        +getEspecificacao() String
+        +setEspecificacao(String especificacao) void
+        +Dados() String
+    }
+
+    class Lembrete {
+        <<interface>>
+        +gerarLembrete() String
+    }
+
+    class HorarioConsulta {
+        <<record>>
+        +LocalDate data
+        +LocalTime hora
+        +HorarioConsulta(LocalDate data, LocalTime hora)
+    }
+
+    class Consulta {
+        -Paciente paciente
+        -Medico medico
+        -HorarioConsulta horario
+        +Consulta(Paciente paciente, Medico medico, HorarioConsulta horario)
+        +getPaciente() Paciente
+        +setPaciente(Paciente paciente) void
+        +getMedico() Medico
+        +setMedico(Medico medico) void
+        +getHorario() HorarioConsulta
+        +setHorario(HorarioConsulta horario) void
+        +Dados() String
+        +gerarLembrete() String
+    }
+
+    class Clinica {
+        -HashMap~String, Paciente~ pacientes
+        -HashMap~String, Medico~ medicos
+        -ArrayList~Consulta~ consultas
+        +cadastrarPaciente(Paciente paciente) void
+        +buscarPaciente(String cpf) Paciente
+        +excluirPaciente(String cpf) void
+        +listarPacientes() ArrayList~Paciente~
+        +cadastrarMedico(Medico medico) void
+        +buscarMedico(String cpf) Medico
+        +excluirMedico(String cpf) void
+        +listarMedicos() ArrayList~Medico~
+        +agendarConsulta(String cpfPaciente, String cpfMedico, HorarioConsulta horario) void
+        +remarcarConsulta(int numero, HorarioConsulta novoHorario) void
+        +cancelarConsulta(int numero) void
+        +listarConsultas() ArrayList~Consulta~
+        -buscarConsulta(int numero) Consulta
+        -validarHorario(Medico medico, HorarioConsulta horario) void
+        -medicoOcupado(Medico medico, HorarioConsulta horario) boolean
+        +consultasDoMedico(String cpfMedico) ArrayList~Consulta~
+        +horariosDisponiveis(String cpfMedico, LocalDate data) ArrayList~LocalTime~
+        +listarLembretes() ArrayList~Lembrete~
+        +listarPessoas() ArrayList~Pessoa~
+    }
+
+    class Validador {
+        <<utility>>
+        +textoValido(String texto)$ boolean
+        +cpfValido(String cpf)$ boolean
+        +telefoneValido(String telefone)$ boolean
+        -soTemNumeros(String texto)$ boolean
+    }
+
+    %% Relacionamentos
+    Pessoa <|-- Paciente : herda (extends)
+    Pessoa <|-- Medico : herda (extends)
+    Lembrete <|.. Consulta : implementa (implements)
+    
+    Consulta --> "1" Paciente : associa
+    Consulta --> "1" Medico : associa
+    Consulta *-- "1" HorarioConsulta : contém
+
+    Clinica o-- "*" Paciente : gerencia (HashMap)
+    Clinica o-- "*" Medico : gerencia (HashMap)
+    Clinica *-- "*" Consulta : gerencia (ArrayList)
+    Clinica ..> Lembrete : retorna lista
+    Clinica ..> Pessoa : retorna lista
