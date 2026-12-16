@@ -1,4 +1,5 @@
-# Sistema de Agendamento de Consultas Médicas
+# Projeto de POO
+## Sistema de Agendamento de Consultas Médicas
 
 Projeto de Programação Orientada a Objetos | 
 integrantes Lunna Sambugaro; Arthur Jonatan |
