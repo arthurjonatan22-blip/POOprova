@@ -85,21 +85,6 @@ ConsultasMedicas/
         └── Validador.java
 ```
 
-## Como executar
-
-**Requisito:** JDK 16 ou superior (necessário para usar `record`).
-
-**No IntelliJ IDEA**
-1. Abra o projeto `ConsultasMedicas`.
-2. Abra o arquivo `src/app/Main.java`.
-3. Clique no botão ▶ verde ao lado do método `main`.
-
-**Pelo terminal** (dentro da pasta do projeto)
-```
-javac -d out src/clinica/*.java src/app/*.java
-java -cp out app.Main
-```
-
 ## Como usar
 
 Ao iniciar, o programa mostra um menu numerado. Digite o número da opção e siga as perguntas. Um roteiro rápido para testar:
